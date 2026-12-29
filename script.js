@@ -1,8 +1,8 @@
 const ADMIN_PASSCODE = "admin123";
-const SHOP_PHONE = ""; // مثال: "213550000000"
+const SHOP_PHONE = "213561151723";
 const TIKTOK_CHANNEL_NAME = "COM-TECH NETWORKING";
-const TIKTOK_HANDLE = "com.tech.networking"; // بدّله باسم حسابك الحقيقي بلا @ إذا تغيّر
-const TIKTOK_PROFILE_URL = `https://www.tiktok.com/@${TIKTOK_HANDLE.replace(/^@/, "")}`;
+const TIKTOK_HANDLE = "comtech16";
+const TIKTOK_PROFILE_URL = "https://www.tiktok.com/@comtech16?_r=1&_t=ZS-9Cd4HM5t748";
 let isAdminLoggedIn = false;
 
 const I18N = {
@@ -69,10 +69,10 @@ const defaultProducts = [
     { id: 6, name: "Epson EcoTank L3250 Wi-Fi", category: "printer", condition: "new", useCase: "office", price: 36000, stock: 6, lowStockThreshold: 2, discountType: "none", discountValue: 0, tiktokUrl: "", specs: "طباعة، نسخ، مسح\nWi-Fi", images: [makePlaceholder("EcoTank L3250", "%23eaf3fc", "%231da1e2")] }
 ];
 
-let products = JSON.parse(localStorage.getItem('ctn_v15_products')) || defaultProducts;
-let orders = JSON.parse(localStorage.getItem('ctn_v15_orders')) || [];
-let reviews = JSON.parse(localStorage.getItem('ctn_v15_reviews')) || {};
-let lang = localStorage.getItem('ctn_v15_lang') || 'ar';
+let products = JSON.parse(localStorage.getItem('ctn_v17_products')) || defaultProducts;
+let orders = JSON.parse(localStorage.getItem('ctn_v17_orders')) || [];
+let reviews = JSON.parse(localStorage.getItem('ctn_v17_reviews')) || {};
+let lang = localStorage.getItem('ctn_v17_lang') || 'ar';
 
 let cart = [];
 let compareIds = [];
@@ -85,10 +85,10 @@ let pendingNewImages = [];
 let pendingEditImages = [];
 
 function saveAll() {
-    localStorage.setItem('ctn_v15_products', JSON.stringify(products));
-    localStorage.setItem('ctn_v15_orders', JSON.stringify(orders));
-    localStorage.setItem('ctn_v15_reviews', JSON.stringify(reviews));
-    localStorage.setItem('ctn_v15_lang', lang);
+    localStorage.setItem('ctn_v17_products', JSON.stringify(products));
+    localStorage.setItem('ctn_v17_orders', JSON.stringify(orders));
+    localStorage.setItem('ctn_v17_reviews', JSON.stringify(reviews));
+    localStorage.setItem('ctn_v17_lang', lang);
 }
 
 function getImages(p) {
@@ -126,11 +126,24 @@ function getRatingStats(id) {
     };
 }
 
+function normalizePhoneForWa(phone) {
+    const digits = (phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('213')) return digits;
+    if (digits.startsWith('0')) return `213${digits.slice(1)}`;
+    return digits;
+}
+
 function getWaUrl(text) {
-    const num = SHOP_PHONE.replace(/\D/g, '');
+    const num = normalizePhoneForWa(SHOP_PHONE);
     return num
         ? `https://wa.me/${num}?text=${encodeURIComponent(text)}`
         : `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+function getTelUrl(phone) {
+    const num = normalizePhoneForWa(phone);
+    return num ? `tel:+${num}` : 'tel:';
 }
 
 function sanitizeUrl(url) {
@@ -143,12 +156,19 @@ function getProductVideoUrl(p) {
     return sanitizeUrl(p?.tiktokUrl) || sanitizeUrl(TIKTOK_PROFILE_URL) || 'https://www.tiktok.com/';
 }
 
-function syncTikTokLinks() {
+function syncContactLinks() {
     const profileHref = sanitizeUrl(TIKTOK_PROFILE_URL) || 'https://www.tiktok.com/';
     ['headerTikTokLink', 'heroTikTokLink', 'srvTikTokLink', 'stickyTikTok', 'footerTikTokLink'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = profileHref;
     });
+    const waHref = getWaUrl(`السلام عليكم ${TIKTOK_CHANNEL_NAME}، أود الاستفسار عن المنتجات.`);
+    ['waLink', 'stickyWa'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waHref;
+    });
+    const telEl = document.getElementById('telLink');
+    if (telEl) telEl.href = getTelUrl(SHOP_PHONE);
 }
 
 // Direct Upload + Drag & Drop + Ctrl+V Paste
@@ -309,7 +329,7 @@ function applyLanguageUI() {
     heroCatalogBtn.textContent = t.catalogBtn;
     heroCompareBtn.textContent = t.compareBtn;
     heroFinderBtn.textContent = t.finder;
-    syncTikTokLinks();
+    syncContactLinks();
     initCategoriesUI();
     applyFilters();
     renderHeroSlide();
@@ -460,7 +480,7 @@ function openSpecsModal(id) {
     modalVideoBtn.style.display = 'inline-flex';
     modalVideoBtn.href = getProductVideoUrl(p);
     modalVideoBtn.textContent = I18N[lang].videoBtn;
-    modalWaBtn.href = getWaUrl(`${TIKTOK_CHANNEL_NAME} - ${p.name} (${eff} دج)`);
+    modalWaBtn.href = getWaUrl(`${TIKTOK_CHANNEL_NAME} - ${p.name} (${eff.toLocaleString()} دج)`);
 
     renderModalGallery(p);
     renderModalReviews(id);
@@ -804,6 +824,4 @@ function showToast(msg) {
     window._tt = setTimeout(() => toast.style.display = 'none', 2800);
 }
 
-waLink.href = stickyWa.href = getWaUrl(TIKTOK_CHANNEL_NAME);
-telLink.href = SHOP_PHONE ? `tel:+${SHOP_PHONE.replace(/\D/g, '')}` : 'tel:';
 applyLanguageUI();
