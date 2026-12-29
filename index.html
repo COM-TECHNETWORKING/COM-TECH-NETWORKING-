@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COM-TECH NETWORKING | متجر الحواسب والطابعات والقطع</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <!-- اللوغو الرسمي (نقر مزدوج يفتح لوحة المدير) -->
+        <div class="logo-brand" id="secretLogo" title="COM-TECH NETWORKING">
+            <svg class="brand-icon" viewBox="0 0 124 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="COM-TECH NETWORKING logo">
+                <path d="M26 24H74" stroke="#3b7dd8" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M22 28V54" stroke="#3b7dd8" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M32 58H77C83 58 87 54 87 48" stroke="#3b7dd8" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M44 70H72" stroke="#3b7dd8" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M58 58V70" stroke="#3b7dd8" stroke-width="5.2" stroke-linecap="round"/>
+                <rect x="76" y="13" width="13" height="9.5" rx="1.6" fill="#1da1e2"/>
+                <rect x="93" y="13" width="14" height="9.5" rx="1.6" fill="#1da1e2"/>
+                <rect x="65" y="25" width="9.5" height="8.5" rx="1.2" fill="#3b7dd8"/>
+                <rect x="78" y="26" width="12" height="8.5" rx="1.2" fill="#1da1e2"/>
+                <rect x="69" y="36.5" width="7.5" height="7.5" rx="1.1" fill="#3b7dd8"/>
+                <rect x="57" y="32" width="6.5" height="6.5" rx="1" fill="#1da1e2"/>
+                <rect x="83" y="36.5" width="6.5" height="6.5" rx="1" fill="#1da1e2"/>
+                <path d="M38 42L14 55L23 58L18 70L24 73L29 61L37 66L38 42Z" fill="#f26a4b" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <div class="brand-wordmark">
+                <span class="wm-top">COM-TECH</span>
+                <span class="wm-bottom">NETWORKING</span>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن حاسوب مكتبي، لابتوب، رام، كابل HDMI، طابعة...">
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-nav" id="navStoreBtn" onclick="showSection('store-section')">المتجر</button>
+            <div class="dropdown">
+                <button class="btn-nav" id="categoriesMenuBtn" onclick="toggleCategoriesMenu(event)">فئات ▾</button>
+                <div class="dropdown-menu" id="categoriesDropdown"></div>
+            </div>
+            <button class="btn-nav" id="navFinderBtn" onclick="showSection('finder-section')">محتار واش تدي؟</button>
+            <a class="tiktok-btn" id="headerTikTokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+            <button class="btn-nav" id="navCompareBtn" onclick="showSection('compare-section')">
+                ⚖️ <span id="compareLabel">مقارنة</span> (<span id="compareCount">0</span>)
+            </button>
+            <button class="btn-cart-main" id="navCartBtn" onclick="showSection('cart-section')">
+                🛒 <span id="cartLabel">السلة</span> (<span id="cartCount">0</span>)
+            </button>
+            <select id="langSelect" class="lang-select" aria-label="Language">
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- 1. قسم المتجر الرئيسي -->
+    <div id="store-section">
+        <section class="hero">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="hero-pill" id="bannerTag">COM-TECH NETWORKING • HARDWARE &amp; NETWORKING</span>
+                    <h1 id="bannerTitle">قوة الأداء والشبكات بين يديك</h1>
+                    <p id="bannerSub">حواسب مكتبية، لابتوبات، رام، كروت غرافيك، شاشات، طابعات، وكابلات أصلية بأسعار منافسة وضمان المحل</p>
+                    <div class="hero-cta">
+                        <button class="btn-accent" id="heroCatalogBtn" onclick="document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'})">تصفح المنتجات</button>
+                        <button class="btn-outline-brand" id="heroFinderBtn" onclick="showSection('finder-section')">محتار واش تدي؟</button>
+                        <button class="btn-outline-brand" id="heroCompareBtn" onclick="showSection('compare-section')">مقارنة الأجهزة</button>
+                        <a class="tiktok-btn" id="heroTikTokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-logo-card">
+                        <button type="button" class="hero-slide-arrow prev" onclick="stepHeroSlide(-1)">‹</button>
+                        <div id="heroSlideContent" class="hero-slide-content"></div>
+                        <button type="button" class="hero-slide-arrow next" onclick="stepHeroSlide(1)">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="filter-toolbar">
+            <select id="conditionFilter" onchange="applyFilters()">
+                <option value="all">كل الحالات</option>
+                <option value="new">جديد</option>
+                <option value="used">مستعمل</option>
+            </select>
+        </div>
+
+        <div class="categories" id="categoriesBar"></div>
+
+        <main class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </main>
+
+        <section class="services-section container">
+            <h2 id="servicesTitle">الخدمات</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 id="srv1Title">صيانة وتركيب القطع</h3>
+                    <p id="srv1Desc">تركيب المعالجات، الرام، كروت الغرافيك، وتنظيف وصيانة الحواسب داخل المحل.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv2Title">دعم الطابعات</h3>
+                    <p id="srv2Desc">إعداد وتعريف الطابعات المكتبية والمنزلية وتوفير مستلزماتها.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv3Title">تواصل مباشر</h3>
+                    <p id="srv3Desc">للاستفسار أو حجز موعد للمعاينة، تواصل معنا عبر الواتساب أو الهاتف أو زرنا على تيك توك.</p>
+                    <div class="service-actions">
+                        <a class="service-link" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">واتساب</a>
+                        <a class="service-link secondary" id="telLink" href="tel:">اتصال هاتفي</a>
+                        <a class="tiktok-btn" id="srvTikTokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. أداة "محتار واش تدي؟" -->
+    <div id="finder-section" style="display: none;" class="container page-view">
+        <div class="finder-card">
+            <h2 id="finderTitle">محتار واش تدي؟ اعثر على الجهاز المناسب لك</h2>
+            <p class="finder-sub" id="finderSub">3 خطوات سريعة لاقتراح أفضل جهاز حسب استعمالك، حالته، وميزانيتك.</p>
+
+            <div class="finder-step" data-step="1">
+                <div class="finder-q" id="finderQ1">1 / 3 — ما هو استعمالك الأساسي؟</div>
+                <div class="finder-options">
+                    <label class="opt-item"><input type="radio" name="fUse" value="office" checked> <span data-opt="office">دراسة ومكتبي</span></label>
+                    <label class="opt-item"><input type="radio" name="fUse" value="pro"> <span data-opt="pro">عمل متعدد المهام</span></label>
+                    <label class="opt-item"><input type="radio" name="fUse" value="gaming"> <span data-opt="gaming">ألعاب (Gaming)</span></label>
+                    <label class="opt-item"><input type="radio" name="fUse" value="creative"> <span data-opt="creative">مونتاج وتصميم 3D</span></label>
+                </div>
+                <button type="button" class="btn-nav" onclick="nextFinderStep(2)">التالي →</button>
+            </div>
+
+            <div class="finder-step" data-step="2" style="display:none;">
+                <div class="finder-q" id="finderQ2">2 / 3 — جديد أم مستعمل؟</div>
+                <div class="finder-options">
+                    <label class="opt-item"><input type="radio" name="fCond" value="new" checked> <span data-opt="new">جديد</span></label>
+                    <label class="opt-item"><input type="radio" name="fCond" value="used"> <span data-opt="used">مستعمل</span></label>
+                    <label class="opt-item"><input type="radio" name="fCond" value="any"> <span data-opt="any">لا يهم</span></label>
+                </div>
+                <div class="finder-nav">
+                    <button type="button" class="btn-nav" onclick="nextFinderStep(1)">← السابق</button>
+                    <button type="button" class="btn-nav" onclick="nextFinderStep(3)">التالي →</button>
+                </div>
+            </div>
+
+            <div class="finder-step" data-step="3" style="display:none;">
+                <div class="finder-q" id="finderQ3">3 / 3 — الميزانية التقريبية (دج)</div>
+                <div class="finder-options">
+                    <label class="opt-item"><input type="radio" name="fBudget" value="low"> <span data-opt="low">أقل من 90,000 دج</span></label>
+                    <label class="opt-item"><input type="radio" name="fBudget" value="mid" checked> <span data-opt="mid">90,000 – 300,000 دج</span></label>
+                    <label class="opt-item"><input type="radio" name="fBudget" value="high"> <span data-opt="high">أكثر من 300,000 دج</span></label>
+                </div>
+                <div class="finder-nav">
+                    <button type="button" class="btn-nav" onclick="nextFinderStep(2)">← السابق</button>
+                    <button type="button" class="btn-cart-main" onclick="showFinderResults()">عرض الاقتراحات</button>
+                </div>
+            </div>
+
+            <div id="finderResults" class="products-grid" style="margin-top:20px;"></div>
+        </div>
+        <button class="btn-back" onclick="showSection('store-section')">← العودة للمتجر</button>
+    </div>
+
+    <!-- 3. قسم مقارنة المنتجات -->
+    <div id="compare-section" style="display: none;" class="container page-view">
+        <div class="admin-header">
+            <h2 id="compareHeading">مقارنة المنتجات</h2>
+            <button class="btn-danger" onclick="clearCompare()">تفريغ المقارنة</button>
+        </div>
+        <div id="compareContainer" class="compare-wrapper"></div>
+        <button class="btn-back" onclick="showSection('store-section')">← العودة للمتجر</button>
+    </div>
+
+    <!-- 4. قسم السلة وتأكيد الطلب -->
+    <div id="cart-section" style="display: none;" class="container page-view">
+        <h2 id="cartHeading">سلة المشتريات وتأكيد الطلب</h2>
+        <div id="cartItemsContainer"></div>
+        <div class="cart-summary">
+            <h3><span id="cartTotalLabel">المجموع الكلي</span>: <span id="cartTotal">0</span> <span class="currency-unit">دج</span></h3>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" onsubmit="confirmPurchase(event)">
+            <h3 id="checkoutHeading">معلومات الزبون والموقع لتأكيد الطلب</h3>
+            <div class="form-row">
+                <input type="text" id="custFirstName" placeholder="الاسم" required>
+                <input type="text" id="custLastName" placeholder="اللقب" required>
+            </div>
+            <input type="tel" id="custPhone" placeholder="رقم الهاتف لتأكيد الطلب" required>
+            <input type="text" id="custLocation" placeholder="الموقع / العنوان (الولاية، الحي، أو نقطة قريبة)" required>
+            <button type="submit" class="btn-confirm" id="confirmPurchaseBtn">تأكيد الشراء الآن</button>
+        </form>
+        <button class="btn-back" id="backFromCartBtn" onclick="showSection('store-section')">← العودة للمتجر</button>
+    </div>
+
+    <!-- 5. قسم لوحة تحكم المدير -->
+    <div id="admin-section" style="display: none;" class="container page-view admin-wide">
+        <div class="admin-header">
+            <h2>لوحة تحكم المدير — COM-TECH NETWORKING</h2>
+            <button class="btn-danger" onclick="logoutAdmin()">تسجيل الخروج</button>
+        </div>
+
+        <div class="stats-grid" id="adminStatsGrid"></div>
+        <div id="lowStockAlert" class="low-stock-alert" style="display: none;"></div>
+
+        <div class="admin-tabs">
+            <button class="cat-btn active" id="tabOverview" onclick="switchAdminTab('overview')">الإحصائيات</button>
+            <button class="cat-btn" id="tabProducts" onclick="switchAdminTab('products')">المنتجات والعروض</button>
+            <button class="cat-btn" id="tabOrders" onclick="switchAdminTab('orders')">
+                الطلبيات (<span id="ordersCount">0</span>)
+            </button>
+            <button class="cat-btn" id="tabReviews" onclick="switchAdminTab('reviews')">التقييمات</button>
+        </div>
+
+        <div id="adminOverviewTab">
+            <div class="analytics-row">
+                <div class="panel-card">
+                    <h3>مبيعات الأشهر (دج)</h3>
+                    <div id="monthlyChart" class="bar-chart"></div>
+                </div>
+                <div class="panel-card">
+                    <h3>حالة الطلبيات</h3>
+                    <div id="orderStatusBreakdown" class="status-breakdown"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="adminProductsTab" style="display: none;">
+            <form id="addProductForm" class="checkout-form" onsubmit="addNewProduct(event)">
+                <h3>إضافة منتج جديد + صور متعددة + فيديو حول المنتج + عرض</h3>
+                <div class="form-row">
+                    <input type="text" id="newName" placeholder="اسم المنتج" required>
+                    <input type="number" id="newPrice" placeholder="السعر الأساسي (دج)" min="0" required>
+                </div>
+                <div class="form-row">
+                    <select id="newCategory" class="category-select" required>
+                        <option value="" disabled selected>الفئات</option>
+                    </select>
+                    <select id="newCondition">
+                        <option value="new">جديد</option>
+                        <option value="used">مستعمل</option>
+                    </select>
+                    <select id="newUseCase">
+                        <option value="office">دراسة ومكتبي</option>
+                        <option value="pro">عمل متعدد المهام</option>
+                        <option value="gaming">ألعاب (Gaming)</option>
+                        <option value="creative">مونتاج وتصميم 3D</option>
+                    </select>
+                    <input type="number" id="newStock" placeholder="الكمية المتوفرة" min="0" required>
+                    <input type="number" id="newLowStock" placeholder="حد التنبيه (افتراضي 3)" min="1" value="3">
+                </div>
+                <div class="form-row">
+                    <select id="newDiscountType" onchange="toggleDiscountInput('new')">
+                        <option value="none">بدون تخفيض</option>
+                        <option value="percent">نسبة مئوية (%)</option>
+                        <option value="fixed">سعر ثابت بعد الخصم (دج)</option>
+                    </select>
+                    <input type="number" id="newDiscountValue" placeholder="قيمة التخفيض" min="0" disabled>
+                </div>
+                <input type="url" id="newTiktokUrl" placeholder="رابط فيديو حول المنتج على TikTok (اختياري)">
+                <textarea id="newSpecs" placeholder="المواصفات بالتفصيل" rows="2"></textarea>
+
+                <div class="upload-dropzone" id="newUploadZone" tabindex="0">
+                    <p>اسحب الصور هنا، أو <strong>اضغط للاختيار من الهاتف/البيسي</strong>، أو اضغط <strong>Ctrl+V</strong> للصق صورة مباشرة</p>
+                    <input type="file" id="newImageFiles" accept="image/*" multiple hidden>
+                    <div id="newImagePreviews" class="upload-previews"></div>
+                </div>
+
+                <button type="submit" class="btn-confirm">إضافة المنتج للمتجر</button>
+            </form>
+
+            <div class="inventory-summary-bar" id="inventorySummaryBar"></div>
+            <div id="adminProductsList" class="admin-list"></div>
+        </div>
+
+        <div id="adminOrdersTab" style="display: none;">
+            <div class="orders-toolbar">
+                <input type="text" id="orderSearchInput" placeholder="ابحث باسم الزبون أو رقم الهاتف..." oninput="renderAdminOrders()">
+                <select id="orderStatusFilter" onchange="renderAdminOrders()">
+                    <option value="all">كل الحالات</option>
+                    <option value="pending">بانتظار التأكيد</option>
+                    <option value="confirmed">مؤكدة</option>
+                    <option value="cancelled">ملغاة</option>
+                </select>
+            </div>
+            <div id="adminOrdersList" class="orders-grid"></div>
+        </div>
+
+        <div id="adminReviewsTab" style="display: none;">
+            <div id="adminReviewsList" class="admin-list"></div>
+        </div>
+
+        <button class="btn-back" onclick="logoutAdmin()">← العودة للمتجر (إنهاء الجلسة)</button>
+    </div>
+
+    <!-- نافذة تعديل منتج -->
+    <div id="editModal" class="modal" onclick="closeModal(event, 'editModal')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalById('editModal')">&times;</span>
+            <h3>تعديل المنتج والصور وفيديو حول المنتج والعرض</h3>
+            <form id="editProductForm" class="checkout-form" onsubmit="saveEditedProduct(event)" style="border:none;padding:8px 0;margin:0;">
+                <input type="hidden" id="editId">
+                <input type="text" id="editName" placeholder="اسم المنتج" required>
+                <div class="form-row">
+                    <input type="number" id="editPrice" placeholder="السعر الأساسي (دج)" min="0" required>
+                    <input type="number" id="editStock" placeholder="الكمية" min="0" required>
+                </div>
+                <div class="form-row">
+                    <select id="editCategory" class="category-select" required>
+                        <option value="" disabled selected>الفئات</option>
+                    </select>
+                    <select id="editCondition">
+                        <option value="new">جديد</option>
+                        <option value="used">مستعمل</option>
+                    </select>
+                    <select id="editUseCase">
+                        <option value="office">دراسة ومكتبي</option>
+                        <option value="pro">عمل متعدد المهام</option>
+                        <option value="gaming">ألعاب (Gaming)</option>
+                        <option value="creative">مونتاج وتصميم 3D</option>
+                    </select>
+                    <input type="number" id="editLowStock" placeholder="حد التنبيه" min="1" required>
+                </div>
+                <div class="form-row">
+                    <select id="editDiscountType" onchange="toggleDiscountInput('edit')">
+                        <option value="none">بدون تخفيض</option>
+                        <option value="percent">نسبة مئوية (%)</option>
+                        <option value="fixed">سعر ثابت بعد الخصم (دج)</option>
+                    </select>
+                    <input type="number" id="editDiscountValue" placeholder="قيمة التخفيض" min="0">
+                </div>
+                <input type="url" id="editTiktokUrl" placeholder="رابط فيديو حول المنتج على TikTok">
+                <textarea id="editSpecs" placeholder="المواصفات" rows="3"></textarea>
+
+                <div class="upload-dropzone" id="editUploadZone" tabindex="0">
+                    <p>إضافة/لصق صور (<strong>Ctrl+V</strong> أو اختيار من الجهاز)</p>
+                    <input type="file" id="editImageFiles" accept="image/*" multiple hidden>
+                    <div id="editImagePreviews" class="upload-previews"></div>
+                </div>
+
+                <button type="submit" class="btn-confirm">حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تفاصيل المنتج + معرض الصور + فيديو حول المنتج + التقييمات -->
+    <div id="specsModal" class="modal" onclick="closeModal(event, 'specsModal')">
+        <div class="modal-content modal-lg">
+            <span class="close-btn" onclick="closeModalById('specsModal')">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalCategory" class="product-category"></p>
+
+            <div class="modal-gallery">
+                <div class="modal-gallery-stage">
+                    <button type="button" class="gallery-nav prev" onclick="stepModalGallery(-1)">‹</button>
+                    <img id="modalMainImage" src="" alt="">
+                    <button type="button" class="gallery-nav next" onclick="stepModalGallery(1)">›</button>
+                </div>
+                <div id="modalThumbs" class="modal-thumbs"></div>
+            </div>
+
+            <div id="modalSpecs" class="specs-box"></div>
+            <div id="modalPriceBox" class="price-box"></div>
+            <div class="card-buttons" style="margin-bottom:10px;flex-wrap:wrap;">
+                <button id="modalBuyBtn" class="buy-btn" style="flex:2;">إضافة للسلة</button>
+                <a id="modalVideoBtn" class="video-link-btn" style="display:none;" target="_blank" rel="noopener">▶ فيديو حول المنتج</a>
+                <a id="modalWaBtn" class="service-link" style="flex:1;text-align:center;" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+
+            <hr class="modal-divider">
+            <div class="reviews-section">
+                <div class="reviews-summary" id="reviewsSummary"></div>
+                <form id="reviewForm" class="review-form" onsubmit="submitReview(event)">
+                    <div class="form-row">
+                        <input type="text" id="revAuthor" placeholder="اسمك" required>
+                        <select id="revRating" required>
+                            <option value="5">★★★★★ (5)</option>
+                            <option value="4">★★★★☆ (4)</option>
+                            <option value="3">★★★☆☆ (3)</option>
+                            <option value="2">★★☆☆☆ (2)</option>
+                            <option value="1">★☆☆☆☆ (1)</option>
+                        </select>
+                    </div>
+                    <textarea id="revComment" placeholder="اكتب رأيك في المنتج..." rows="2" required></textarea>
+                    <button type="submit" class="btn-nav">إرسال التقييم</button>
+                </form>
+                <div id="modalReviewsList" class="reviews-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-sticky-bar">
+        <a id="stickyWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="stickyTikTok" class="sticky-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+        <button type="button" onclick="showSection('finder-section')">محتار واش تدي؟</button>
+    </div>
+
+    <div id="toast"></div>
+
+    <footer>
+        <p id="footerText">جميع الحقوق محفوظة &copy; 2026 <span>COM-TECH NETWORKING</span> | <a id="footerTikTokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;text-decoration:none;">TikTok</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
